@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SecureAuth Dashboard – Your secure personal command center." />
+  <title>SecureAuth | Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor"         id="cursor"         aria-hidden="true"></div>
+  <div class="cursor-follower" id="cursorFollower" aria-hidden="true"></div>
+
+  <!-- Particle Canvas -->
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+
+  <!-- BG Orbs -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-brand">
+      <div class="logo-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 28 28" fill="none">
+          <path d="M14 2L4 7V14C4 19.55 8.33 24.74 14 26C19.67 24.74 24 19.55 24 14V7L14 2Z" fill="url(#sg2)"/>
+          <path d="M11 14L13 16L17 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="sg2" x1="4" y1="2" x2="24" y2="26" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#4F46E5"/><stop offset="1" stop-color="#7C3AED"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="nav-brand-name">SecureAuth</span>
+    </div>
+
+    <div class="nav-center">
+      <div class="nav-clock" id="navClock" aria-live="polite" aria-label="Current time"></div>
+    </div>
+
+    <div class="nav-actions">
+      <button class="theme-toggle-nav" id="themeToggle" aria-label="Toggle theme" title="Toggle Theme">
+        <span id="themeIcon">🌙</span>
+      </button>
+      <div class="nav-avatar" id="navAvatar" aria-label="User avatar" role="img">JD</div>
+      <button class="btn-logout" id="logoutBtn" aria-label="Log out">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>
+        </svg>
+        Logout
+      </button>
+    </div>
+  </nav>
+
+  <!-- Dashboard Main -->
+  <main class="dashboard-main" role="main">
+
+    <!-- Hero Welcome Section -->
+    <section class="hero-section" aria-labelledby="welcomeHeading">
+      <div class="hero-content">
+        <div class="welcome-badge" aria-hidden="true">✨ Authenticated</div>
+        <h1 id="welcomeHeading" class="hero-title">
+          Welcome back, <span class="hero-name" id="heroName">User</span>!
+        </h1>
+        <p class="hero-subtitle">
+          <span id="heroEmail" class="hero-email"></span>
+        </p>
+        <p class="hero-date" id="heroDate" aria-live="polite"></p>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="avatar-large" id="avatarLarge">JD</div>
+        <div class="avatar-ring ring-1"></div>
+        <div class="avatar-ring ring-2"></div>
+        <div class="avatar-ring ring-3"></div>
+      </div>
+    </section>
+
+    <!-- Stats Row -->
+    <section class="stats-row" aria-label="Account statistics">
+      <div class="stat-card" role="article">
+        <div class="stat-icon" aria-hidden="true">🔐</div>
+        <div class="stat-info">
+          <span class="stat-value" id="sessionTime">0m</span>
+          <span class="stat-label">Session Time</span>
+        </div>
+      </div>
+      <div class="stat-card" role="article">
+        <div class="stat-icon" aria-hidden="true">🛡️</div>
+        <div class="stat-info">
+          <span class="stat-value">Secure</span>
+          <span class="stat-label">Connection</span>
+        </div>
+      </div>
+      <div class="stat-card" role="article">
+        <div class="stat-icon" aria-hidden="true">⚡</div>
+        <div class="stat-info">
+          <span class="stat-value" id="loginCount">1</span>
+          <span class="stat-label">Total Logins</span>
+        </div>
+      </div>
+      <div class="stat-card" role="article">
+        <div class="stat-icon" aria-hidden="true">🌍</div>
+        <div class="stat-info">
+          <span class="stat-value">Active</span>
+          <span class="stat-label">Status</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard Cards Grid -->
+    <section class="cards-grid" aria-label="Dashboard features">
+
+      <!-- Profile Card -->
+      <article class="dash-card card-profile" id="cardProfile" tabindex="0" role="button" aria-label="Profile card">
+        <div class="card-glow" aria-hidden="true"></div>
+        <div class="card-icon-wrap" aria-hidden="true">
+          <span class="card-icon">👤</span>
+        </div>
+        <h2 class="card-title">Profile</h2>
+        <p class="card-desc">Manage your personal information, bio, and profile picture settings.</p>
+        <div class="card-meta">
+          <span class="meta-badge">Updated today</span>
+        </div>
+        <div class="card-arrow" aria-hidden="true">→</div>
+      </article>
+
+      <!-- Settings Card -->
+      <article class="dash-card card-settings" id="cardSettings" tabindex="0" role="button" aria-label="Settings card">
+        <div class="card-glow" aria-hidden="true"></div>
+        <div class="card-icon-wrap" aria-hidden="true">
+          <span class="card-icon">⚙️</span>
+        </div>
+        <h2 class="card-title">Settings</h2>
+        <p class="card-desc">Customize your preferences, notifications, and account configuration.</p>
+        <div class="card-meta">
+          <span class="meta-badge">3 new options</span>
+        </div>
+        <div class="card-arrow" aria-hidden="true">→</div>
+      </article>
+
+      <!-- Notifications Card -->
+      <article class="dash-card card-notifications" id="cardNotifications" tabindex="0" role="button" aria-label="Notifications card">
+        <div class="card-glow" aria-hidden="true"></div>
+        <div class="card-icon-wrap" aria-hidden="true">
+          <span class="card-icon">🔔</span>
+          <span class="notification-dot" aria-label="5 unread notifications">5</span>
+        </div>
+        <h2 class="card-title">Notifications</h2>
+        <p class="card-desc">You have 5 unread alerts including security updates and system messages.</p>
+        <div class="card-meta">
+          <span class="meta-badge meta-badge-alert">5 unread</span>
+        </div>
+        <div class="card-arrow" aria-hidden="true">→</div>
+      </article>
+
+      <!-- Security Card -->
+      <article class="dash-card card-security" id="cardSecurity" tabindex="0" role="button" aria-label="Security card">
+        <div class="card-glow" aria-hidden="true"></div>
+        <div class="card-icon-wrap" aria-hidden="true">
+          <span class="card-icon">🛡️</span>
+        </div>
+        <h2 class="card-title">Security</h2>
+        <p class="card-desc">Two-factor auth, active sessions, login history, and security keys.</p>
+        <div class="card-meta">
+          <span class="meta-badge meta-badge-green">● Secure</span>
+        </div>
+        <div class="card-arrow" aria-hidden="true">→</div>
+      </article>
+
+    </section>
+
+    <!-- Activity Feed -->
+    <section class="activity-section" aria-labelledby="activityHeading">
+      <h2 id="activityHeading" class="section-heading">Recent Activity</h2>
+      <div class="activity-list" role="list">
+        <div class="activity-item" role="listitem">
+          <div class="activity-dot dot-success" aria-hidden="true"></div>
+          <div class="activity-text">
+            <span class="activity-title">Successful Login</span>
+            <span class="activity-time" id="loginTime">Just now</span>
+          </div>
+          <span class="activity-badge badge-success">Success</span>
+        </div>
+        <div class="activity-item" role="listitem">
+          <div class="activity-dot dot-info" aria-hidden="true"></div>
+          <div class="activity-text">
+            <span class="activity-title">Account Created</span>
+            <span class="activity-time">Today</span>
+          </div>
+          <span class="activity-badge badge-info">New</span>
+        </div>
+        <div class="activity-item" role="listitem">
+          <div class="activity-dot dot-warning" aria-hidden="true"></div>
+          <div class="activity-text">
+            <span class="activity-title">Security Check Passed</span>
+            <span class="activity-time">Today</span>
+          </div>
+          <span class="activity-badge badge-warning">Checked</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Logout Confirmation Modal -->
+  <div class="modal-overlay" id="logoutModal" role="dialog" aria-modal="true" aria-labelledby="logoutModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-icon" aria-hidden="true">👋</div>
+      <h2 id="logoutModalTitle" class="modal-title">Confirm Logout</h2>
+      <p class="modal-desc">Are you sure you want to end your session?</p>
+      <div class="modal-actions">
+        <button class="btn-danger" id="confirmLogout">Yes, Logout</button>
+        <button class="btn-ghost"  id="cancelLogout">Stay</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

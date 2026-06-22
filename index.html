@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SecureAuth – Premium SaaS Authentication Portal. Sign in securely to access your dashboard." />
+  <meta name="theme-color" content="#0f0f1a" />
+  <title>SecureAuth | Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-follower" id="cursorFollower" aria-hidden="true"></div>
+
+  <!-- Floating Particles Canvas -->
+  <canvas id="particleCanvas" aria-hidden="true"></canvas>
+
+  <!-- Animated Background Orbs -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle Dark/Light Theme" title="Toggle Theme">
+    <span class="theme-icon" id="themeIcon">🌙</span>
+  </button>
+
+  <!-- Clock Display -->
+  <div class="clock-display" id="clockDisplay" aria-live="polite" aria-label="Current time"></div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- Main Auth Card -->
+  <main class="auth-wrapper" role="main">
+    <div class="auth-card" id="authCard" role="region" aria-label="Login Form">
+
+      <!-- Card Header -->
+      <div class="card-header">
+        <div class="logo" aria-hidden="true">
+          <div class="logo-icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14 2L4 7V14C4 19.55 8.33 24.74 14 26C19.67 24.74 24 19.55 24 14V7L14 2Z" fill="url(#shieldGrad)"/>
+              <path d="M11 14L13 16L17 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <defs>
+                <linearGradient id="shieldGrad" x1="4" y1="2" x2="24" y2="26" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#4F46E5"/>
+                  <stop offset="1" stop-color="#7C3AED"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <span class="logo-text">SecureAuth</span>
+        </div>
+        <h1 class="card-title">
+          <span class="typing-text" id="typingText"></span><span class="cursor-blink">|</span>
+        </h1>
+        <p class="card-subtitle">Sign in to access your secure dashboard</p>
+      </div>
+
+      <!-- Caps Lock Warning -->
+      <div class="caps-warning" id="capsWarning" role="alert" aria-live="polite" hidden>
+        <span>⚠️ Caps Lock is ON</span>
+      </div>
+
+      <!-- Login Attempt Counter -->
+      <div class="attempt-counter" id="attemptCounter" hidden aria-live="polite">
+        <span id="attemptText"></span>
+      </div>
+
+      <!-- Auth Form -->
+      <form class="auth-form" id="authForm" novalidate autocomplete="on" aria-label="Authentication form">
+
+        <!-- Full Name Field -->
+        <div class="form-group" id="nameGroup">
+          <label class="form-label" for="fullName">
+            <span class="label-icon" aria-hidden="true">👤</span>
+            Full Name
+          </label>
+          <div class="input-wrapper">
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              class="form-input"
+              placeholder="John Doe"
+              autocomplete="name"
+              aria-required="true"
+              aria-describedby="nameError nameSuccess"
+              minlength="3"
+            />
+            <span class="input-status" id="nameStatus" aria-hidden="true"></span>
+          </div>
+          <span class="field-message error-msg" id="nameError" role="alert"></span>
+          <span class="field-message success-msg" id="nameSuccess"></span>
+        </div>
+
+        <!-- Email Field -->
+        <div class="form-group" id="emailGroup">
+          <label class="form-label" for="emailAddress">
+            <span class="label-icon" aria-hidden="true">✉️</span>
+            Email Address
+          </label>
+          <div class="input-wrapper">
+            <input
+              type="email"
+              id="emailAddress"
+              name="email"
+              class="form-input"
+              placeholder="john@example.com"
+              autocomplete="email"
+              aria-required="true"
+              aria-describedby="emailError emailSuccess"
+            />
+            <span class="input-status" id="emailStatus" aria-hidden="true"></span>
+          </div>
+          <span class="field-message error-msg" id="emailError" role="alert"></span>
+          <span class="field-message success-msg" id="emailSuccess"></span>
+        </div>
+
+        <!-- Password Field -->
+        <div class="form-group" id="passwordGroup">
+          <label class="form-label" for="password">
+            <span class="label-icon" aria-hidden="true">🔒</span>
+            Password
+          </label>
+          <div class="input-wrapper">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="form-input"
+              placeholder="Min 8 characters"
+              autocomplete="current-password"
+              aria-required="true"
+              aria-describedby="passwordError passwordSuccess passwordStrengthDesc"
+            />
+            <button type="button" class="toggle-pw" id="togglePassword" aria-label="Show password" title="Toggle password visibility">
+              <svg class="eye-icon" id="eyeIcon1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+          <!-- Password Strength Meter -->
+          <div class="strength-meter" id="strengthMeter" aria-hidden="true">
+            <div class="strength-bars">
+              <div class="strength-bar" id="bar1"></div>
+              <div class="strength-bar" id="bar2"></div>
+              <div class="strength-bar" id="bar3"></div>
+              <div class="strength-bar" id="bar4"></div>
+            </div>
+            <span class="strength-label" id="strengthLabel"></span>
+          </div>
+          <span class="sr-only" id="passwordStrengthDesc" aria-live="polite"></span>
+          <span class="field-message error-msg" id="passwordError" role="alert"></span>
+          <span class="field-message success-msg" id="passwordSuccess"></span>
+          <!-- Password Generator -->
+          <button type="button" class="generate-pw-btn" id="generatePwBtn" aria-label="Generate strong password">
+            ✨ Generate Strong Password
+          </button>
+        </div>
+
+        <!-- Confirm Password Field -->
+        <div class="form-group" id="confirmGroup">
+          <label class="form-label" for="confirmPassword">
+            <span class="label-icon" aria-hidden="true">🔐</span>
+            Confirm Password
+          </label>
+          <div class="input-wrapper">
+            <input
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              class="form-input"
+              placeholder="Re-enter password"
+              autocomplete="new-password"
+              aria-required="true"
+              aria-describedby="confirmError confirmSuccess"
+            />
+            <button type="button" class="toggle-pw" id="toggleConfirm" aria-label="Show confirm password" title="Toggle password visibility">
+              <svg class="eye-icon" id="eyeIcon2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+          <span class="field-message error-msg" id="confirmError" role="alert"></span>
+          <span class="field-message success-msg" id="confirmSuccess"></span>
+        </div>
+
+        <!-- Remember Me & Forgot Password -->
+        <div class="form-options">
+          <label class="checkbox-label" for="rememberMe">
+            <input type="checkbox" id="rememberMe" name="rememberMe" class="checkbox-input" aria-label="Remember me" />
+            <span class="checkbox-custom" aria-hidden="true"></span>
+            Remember Me
+          </label>
+          <a href="#" class="forgot-link" id="forgotLink" aria-label="Forgot your password?">Forgot Password?</a>
+        </div>
+
+        <!-- Submit & Reset Buttons -->
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="loginBtn" aria-label="Login to your account">
+            <span class="btn-text" id="btnText">Login</span>
+            <span class="btn-spinner" id="btnSpinner" hidden aria-hidden="true"></span>
+          </button>
+          <button type="button" class="btn-secondary" id="resetBtn" aria-label="Reset form fields">
+            Reset
+          </button>
+        </div>
+
+      </form>
+
+      <!-- Card Footer -->
+      <div class="card-footer">
+        <p>Don't have an account? <a href="#" class="signup-link">Sign up free</a></p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Forgot Password Modal -->
+  <div class="modal-overlay" id="forgotModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">✕</button>
+      <div class="modal-icon" aria-hidden="true">🔑</div>
+      <h2 id="modalTitle" class="modal-title">Reset Password</h2>
+      <p class="modal-desc">Enter your email and we'll send a reset link.</p>
+      <input type="email" class="form-input" id="resetEmail" placeholder="your@email.com" aria-label="Email for password reset" />
+      <button class="btn-primary" id="sendResetBtn" style="width:100%;margin-top:1rem;">Send Reset Link</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
